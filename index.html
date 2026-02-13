@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Han Official - Graphic Designer</title>
+    <!-- Font & Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* === BASE STYLE === */
+        body {
+            background-color: #121212;
+            color: white;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* === NAVBAR === */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: white;
+        }
+
+        /* === HOME SECTION (SAMA KAYAK CONTOH JASON MARTIN) === */
+        .home-section {
+            height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            background: url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .home-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .name-box {
+            max-width: 500px;
+        }
+
+        .name-box h1 {
+            font-size: 4rem;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .name-box h1 span {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: 1px solid white;
+            border-radius: 3px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-resume {
+            background-color: white;
+            color: #121212;
+        }
+
+        .btn-resume:hover {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-portfolio {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-portfolio:hover {
+            background-color: white;
+            color: #121212;
+        }
+
+        .social-links {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* === ABOUT SECTION === */
+        .about-section {
+            padding: 80px 0;
+            background-color: #1a1a1a;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .about-text p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .about-text .address {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .about-img {
+            flex: 1;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1534531173927-aeb928d52f1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') no-repeat center center/cover;
+            border-radius: 3px;
+        }
+
+        /* === RESUME SECTION === */
+        .resume-section {
+            padding: 80px 0;
+            background-color: #121212;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .resume-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* SKILLS BAR */
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-item label {
+            display: block;
+            margin-bottom: 5px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 5px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: white;
+        }
+
+        /* EXPERIENCE & EDUCATION */
+        .exp-item {
+            margin-bottom: 20px;
+            border-left: 2px solid rgba(255,255,255,0.2);
+            padding-left: 15px;
+        }
+
+        .exp-item h4 {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .exp-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .exp-item span {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+        }
+
+        /* WHAT CAN I DO & HOBBIES */
+        .do-item {
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .hobbies {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hobby-item {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 1.2rem;
+        }
+
+        /* === PORTFOLIO SECTION (BASIC LAYOUT) === */
+        .portfolio-section {
+            padding: 80px 0;
+            background-color: #1a1a1a;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            height: 250px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+
+        /* === RESPONSIF === */
+        @media screen and (max-width: 768px) {
+            .home-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 0;
+            }
+
+            .name-box h1 {
+                font-size: 3rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-img {
+                width: 100%;
+                height: 300px;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="container">
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#resume">Resume</a>
+            <a href="#portfolio">Portfolio</a>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section class="home-section" id="home">
+        <div class="container home-content">
+            <div class="name-box">
+                <h1>HAN<br>OFFICIAL<span>Graphic Designer</span></h1>
+                <div class="btn-group">
+                    <a href="#resume" class="btn btn-resume">Resume</a>
+                    <a href="#portfolio" class="btn btn-portfolio">Portfolio</a>
+                </div>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-behance"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>ABOUT</h2>
+                <p>hanofficial@designwork.com</p>
+                <p>Graphic Designer with over 8 years of experience specializing in brand identity, print media, and digital design. I create effective visual strategies that align with business goals, combining creative thinking with technical expertise to deliver impactful solutions for clients across various industries.</p>
+                <p class="address">Bekasi, West Java<br>17111 Indonesia</p>
+            </div>
+            <div class="about-img"></div>
+        </div>
+    </section>
+
+    <!-- RESUME SECTION -->
+    <section class="resume-section" id="resume">
+        <div class="container">
+            <div class="resume-grid">
+                <!-- COLUMN 1: SKILLS -->
+                <div class="resume-column">
+                    <h3>SOFTWARE SKILLS</h3>
+                    <div class="skill-item">
+                        <label>Photoshop</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>Illustrator</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>InDesign</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>Premiere</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>After Effect</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%;"></div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">LANGUAGES</h3>
+                    <div class="skill-item">
+                        <label>English</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>Indonesia</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <label>Japanese (Basic)</label>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 30%;"></div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">PERSONAL SKILLS</h3>
+                    <p style="color: rgba(255,255,255,0.7); line-height: 1.8;">Creativity • Team Work • Organization • Communication • Problem Solving</p>
+                </div>
+
+                <!-- COLUMN 2: EXPERIENCE & EDUCATION -->
+                <div class="resume-column">
+                    <h3>EXPERIENCE</h3>
+                    <div class="exp-item">
+                        <h4>CREATIVE DESIGN STUDIO</h4>
+                        <p>Senior Graphic Designer</p>
+                        <span>2020 - Present</span>
+                    </div>
+                    <div class="exp-item">
+                        <h4>BRAND SOLUTIONS INDONESIA</h4>
+                        <p>Graphic Designer</p>
+                        <span>2017 - 2020</span>
+                    </div>
+                    <div class="exp-item">
+                        <h4>DIGITAL MEDIA HOUSE</h4>
+                        <p>Junior Graphic Designer</p>
+                        <span>2015 - 2017</span>
+                    </div>
+                    <div class="exp-item">
+                        <h4>PRINT & DESIGN SERVICES</h4>
+                        <p>Design Intern</p>
+                        <span>2014 - 2015</span>
+                    </div>
+
+                    <h3 style="margin-top: 40px;">EDUCATION</h3>
+                    <div class="exp-item">
+                        <h4>INSTITUTE OF ARTS & DESIGN</h4>
+                        <p>Bachelor in Visual Communication Design</p>
+                        <span>2011 - 2015</span>
+                    </div>
+                    <div class="exp-item">
+                        <h4>VOCATIONAL HIGH SCHOOL 2
